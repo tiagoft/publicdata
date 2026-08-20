@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "publicdata"
+version = "0.1.0"
+description = "Downloading and ingesting Brazilian public data sources"
+authors = [
+  {name = "Tiago Tavares", email = "tiagoft@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pandas>=2.3.0",
+    "python-dotenv>=1.1.0",
+    "requests>=2.32.4",
+    "rich>=14.0.0",
+    "toml>=0.10.2",
+    "tqdm>=4.67.1",
+    "typer>=0.16.0",
+]
+
+[tool.setuptools.package-data]
+"publicdata.enem" = ["assets/*"]
+
+[project.scripts]
+publicdata = "publicdata.main:app"

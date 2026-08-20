@@ -1,0 +1,26 @@
+[enem]
+local_db_file = "enemdata.db"
+table_name_prefix = "enem_"
+
+[enem.files]
+urls = [
+        "https://download.inep.gov.br/microdados/microdados_enem_2023.zip",
+        "https://download.inep.gov.br/microdados/microdados_enem_2022.zip",
+        "https://download.inep.gov.br/microdados/microdados_enem_2021.zip",
+        "https://download.inep.gov.br/microdados/microdados_enem_2020.zip",
+        "https://download.inep.gov.br/microdados/microdados_enem_2019.zip",
+        "https://download.inep.gov.br/microdados/microdados_enem_2018.zip",
+        "https://download.inep.gov.br/microdados/microdados_enem_2017.zip",
+        "https://download.inep.gov.br/microdados/microdados_enem_2016.zip",
+]
+years = [2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016]
+datafiles = [
+        "DADOS/MICRODADOS_ENEM_2023.csv",
+        "DADOS/MICRODADOS_ENEM_2022.csv",
+        "DADOS/MICRODADOS_ENEM_2021.csv",
+        "DADOS/MICRODADOS_ENEM_2020.csv",
+        "DADOS/MICRODADOS_ENEM_2019.csv",
+        "DADOS/MICRODADOS_ENEM_2018.csv",
+        "DADOS/MICRODADOS_ENEM_2017.csv",
+        "DADOS/microdados_enem_2016.csv",
+]

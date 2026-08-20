@@ -1,0 +1,43 @@
+# publicdata
+
+Downloading and ingesting Brazilian public data sources. ENEM is the first
+source; more can be added as sibling subpackages under `src/publicdata/`.
+
+## Setup
+
+```bash
+uv sync
+```
+
+Set the environment variable for where ENEM data should live (e.g. in a
+`.env` file):
+
+```
+ENEM_DATA_DIR=~/data/enem
+```
+
+## Usage
+
+```bash
+publicdata download-enem
+publicdata ingest-enem
+publicdata info-enem
+```
+
+Each command accepts `--local-dir` to override `ENEM_DATA_DIR`, and
+`--year` to restrict to a single ENEM edition.
+
+## Data contract
+
+`ingest-enem` writes to `<ENEM_DATA_DIR>/enemdata.db`, a SQLite database
+with one table per year named `enem_<year>` (e.g. `enem_2023`), following
+the raw INEP microdata column schema. This layout is also relied upon by
+other projects (e.g. `brdata`'s `factors/*` commands) that read the same
+database, so the `local_db_file` and `table_name_prefix` values in
+`src/publicdata/enem/assets/enemdata.toml` should not change without
+checking those consumers.
+
+## Adding a new data source
+
+Create a new subpackage under `src/publicdata/` (mirroring `enem/`), then
+register its commands on the shared `app` in `src/publicdata/main.py`.
