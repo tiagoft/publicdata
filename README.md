@@ -3,7 +3,28 @@
 Downloading and ingesting Brazilian public data sources. ENEM is the first
 source; more can be added as sibling subpackages under `src/publicdata/`.
 
+## Installation
+
+Install directly from GitHub with pip:
+
+```bash
+pip install git+https://github.com/tiagoft/publicdata.git
+```
+
+Or clone the repo and install it locally (editable, so changes to the
+source are picked up immediately):
+
+```bash
+git clone https://github.com/tiagoft/publicdata.git
+cd publicdata
+pip install -e .
+```
+
+Either way, this exposes the `publicdata` CLI command.
+
 ## Setup
+
+For development, use `uv` instead of `pip -e`:
 
 ```bash
 uv sync
