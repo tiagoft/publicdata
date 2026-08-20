@@ -48,15 +48,30 @@ publicdata info-enem
 Each command accepts `--local-dir` to override `ENEM_DATA_DIR`, and
 `--year` to restrict to a single ENEM edition.
 
+`ingest-enem` and `info-enem` also accept `--output-format`/`-o` to choose
+between `sqlite` (default) and `parquet`:
+
+```bash
+publicdata ingest-enem --output-format parquet
+publicdata info-enem --output-format parquet
+```
+
 ## Data contract
 
-`ingest-enem` writes to `<ENEM_DATA_DIR>/enemdata.db`, a SQLite database
-with one table per year named `enem_<year>` (e.g. `enem_2023`), following
-the raw INEP microdata column schema. This layout is also relied upon by
-other projects (e.g. `brdata`'s `factors/*` commands) that read the same
-database, so the `local_db_file` and `table_name_prefix` values in
-`src/publicdata/enem/assets/enemdata.toml` should not change without
-checking those consumers.
+By default, `ingest-enem` writes to `<ENEM_DATA_DIR>/enemdata.db`, a
+SQLite database with one table per year named `enem_<year>` (e.g.
+`enem_2023`), following the raw INEP microdata column schema. This layout
+is also relied upon by other projects (e.g. `brdata`'s `factors/*`
+commands) that read the same database, so the `local_db_file` and
+`table_name_prefix` values in `src/publicdata/enem/assets/enemdata.toml`
+should not change without checking those consumers.
+
+With `--output-format parquet`, `ingest-enem` instead writes one Parquet
+file per year to `<ENEM_DATA_DIR>/parquet/enem_<year>.parquet` (the
+directory name comes from `local_parquet_dir` in `enemdata.toml`), using
+the same `enem_<year>` naming and column schema as the SQLite tables.
+Parquet ingestion skips a year whose file already exists unless `--force`
+is passed, mirroring the SQLite behavior.
 
 ## Adding a new data source
 
