@@ -73,6 +73,17 @@ the same `enem_<year>` naming and column schema as the SQLite tables.
 Parquet ingestion skips a year whose file already exists unless `--force`
 is passed, mirroring the SQLite behavior.
 
+## Examples
+
+[examples/enem_2023_parquet_quickstart.py](examples/enem_2023_parquet_quickstart.py)
+shows `publicdata` used as a library rather than a CLI: it downloads ENEM
+2023, ingests it as Parquet, and loads the result with pandas for a quick
+analysis, all in one script.
+
+```bash
+uv run python examples/enem_2023_parquet_quickstart.py
+```
+
 ## Adding a new data source
 
 Create a new subpackage under `src/publicdata/` (mirroring `enem/`), then
