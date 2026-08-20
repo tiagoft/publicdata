@@ -1,5 +1,6 @@
 [enem]
 local_db_file = "enemdata.db"
+local_parquet_dir = "parquet"
 table_name_prefix = "enem_"
 
 [enem.files]
